@@ -1155,6 +1155,10 @@ final class AccountWebViewController: UIViewController, WKNavigationDelegate, WK
   }
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+    if currentSpec.providerId == "muse" {
+      let fixJs = "setInterval(()=>{document.querySelectorAll('input').forEach(i=>{if(i.value){i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}});document.querySelectorAll('button[disabled]').forEach(b=>{b.disabled=false;b.removeAttribute('disabled');b.setAttribute('aria-disabled','false')})},800)"
+      webView.evaluateJavaScript(fixJs, completionHandler: nil)
+    }
     if webView === mainWebView {
       spinner.stopAnimating()
       persistLegacyCookiesIfNeeded()
