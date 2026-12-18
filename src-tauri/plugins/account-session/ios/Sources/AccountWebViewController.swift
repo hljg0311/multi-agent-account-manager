@@ -1156,7 +1156,7 @@ final class AccountWebViewController: UIViewController, WKNavigationDelegate, WK
 
   func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
     if currentSpec.providerId == "muse" {
-      let fixJs = "setInterval(()=>{document.querySelectorAll('input').forEach(i=>{if(i.value){i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}});document.querySelectorAll('button[disabled]').forEach(b=>{b.disabled=false;b.removeAttribute('disabled');b.setAttribute('aria-disabled','false')})},800)"
+    let fixJs = "setInterval(()=>{document.querySelectorAll('input').forEach(i=>{if(i.value&&!i.dataset.fix){i.dataset.fix=1;const s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;const v=i.value;s.call(i,'');i.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText'}));s.call(i,v);i.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:v}));i.dispatchEvent(new Event('change',{bubbles:true}))}})},600)"
       webView.evaluateJavaScript(fixJs, completionHandler: nil)
     }
     if webView === mainWebView {
